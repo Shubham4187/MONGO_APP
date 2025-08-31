@@ -1,0 +1,199 @@
+/* ------------------------- */
+/* --- GLOBAL & RESETS --- */
+/* ------------------------- */
+:root {
+  --blue-sent: #007bff;
+  --green-received: #28a745;
+  --green-new: #25d366;
+  --green-new-hover: #20b954;
+  --font-color: #333;
+  --font-color-light: #666;
+  --card-bg: #ffffff;
+  --page-bg-start: #f0f4f8;
+  --page-bg-end: #ffffff;
+ --blue-edit: #2196f3;        /* light blue */
+  --blue-edit-hover: #0d47a1;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, var(--page-bg-start), var(--page-bg-end));
+  color: var(--font-color);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* ------------------------- */
+/* --- HEADER & BUTTONS --- */
+/* ------------------------- */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+h1 {
+  font-size: 2.25rem; /* 36px */
+  font-weight: 700;
+}
+
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 50px; /* Pill shape */
+  font-size: 1rem; /* 16px */
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  color: white;
+  text-decoration: none; /* For the <a> tag */
+  display: inline-block; /* For the <a> tag */
+}
+
+.btn-new-chat {
+  background: linear-gradient(45deg, var(--green-new), var(--green-new-hover));
+}
+
+.btn-new-chat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(37, 211, 102, 0.4);
+}
+
+.btn-edit {
+  width: 100%;
+  border-radius: 8px;
+  background: linear-gradient(45deg, var(--blue-edit), var(--blue-edit-hover));
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: all 0.25s ease-in-out;
+}
+
+.btn-edit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(69, 61, 227, 0.35);
+}
+
+.btn-dlt{
+  width: 100%;
+  border-radius: 8px;
+  background: linear-gradient(45deg, #f44336, #b71c1c);
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: all 0.25s ease-in-out;
+}
+.btn-dlt:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(200, 47, 47, 0.35);
+}
+
+.chat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.chat-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* ------------------------- */
+/* --- CARD CONTENT --- */
+/* ------------------------- */
+.chat-info {
+  margin-bottom: 16px;
+  font-size: 0.875rem; /* 14px */
+  color: var(--font-color-light);
+}
+.chat-info p {
+  margin-bottom: 4px;
+}
+
+.message-bubble {
+  padding: 12px 16px;
+  border-radius: 20px;
+  color: white;
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 500;
+  line-height: 1.5;
+  word-wrap: break-word;
+  max-width: 95%;
+  margin-bottom: 16px;
+}
+
+.message-bubble.sent {
+  background-color: var(--blue-sent);
+  border-bottom-left-radius: 6px; 
+  align-self: flex-start;
+}
+
+.message-bubble.received {
+  background-color: var(--green-received);
+  border-bottom-right-radius: 6px;
+  align-self: flex-end; 
+}
+
+.card-footer {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.timestamp {
+  font-size: 0.75rem; /* 12px */
+  color: #999;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+/* ------------------------- */
+/* --- RESPONSIVENESS --- */
+/* ------------------------- */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px 15px;
+  }
+  
+  h1 {
+    font-size: 1.75rem; /* 28px */
+  }
+  
+  .btn {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+  
+  .chat-grid {
+    gap: 20px;
+  }
+}

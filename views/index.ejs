@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Chhotu Whatsapp</title>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- Header -->
+    <div class="main-header">
+      <h1>All Chats</h1>
+      <form action="/chats/new" method="GET">
+        <button class="btn btn-new-chat">NEW CHAT</button>
+      </form>
+    </div>
+
+    <!-- Chat Grid -->
+    <div class="chat-grid">
+      <% for (chat of chats) { %>
+        <div class="chat-card">
+          
+          <!-- Info -->
+          <div class="chat-info">
+            <p><strong>From:</strong> <%= chat.from %></p>
+            <p><strong>To:</strong> <%= chat.to %></p>
+          </div>
+
+          <!-- Message Bubble -->
+          <div class="message-bubble <%= chat.from === "You" ? 'sent' : 'received' %>">
+            <%= chat.msg %>
+          </div>
+
+          <!-- Footer -->
+          <div class="card-footer">
+            <div class="timestamp">
+              <div>
+                <strong>Created:</strong>
+                <%= chat.created_at.toLocaleString() %>  
+        
+              </div>
+              <% if (chat.updated_at && chat.updated_at.getTime() !== chat.created_at.getTime()) { %>
+                <div>
+                  <strong>Updated:</strong>
+                  <%= chat.updated_at.toLocaleString() %>  
+                 
+                </div>
+              <% } %>
+            </div>
+
+            <form action="/chats/<%= chat._id %>/edit" method="GET">
+              <button class="btn btn-edit">Edit Message</button>
+            </form>
+      <form action="/chats/<%=chat._id%>?_method=DELETE" method="post">
+              <button class="btn btn-dlt">Delete Message</button></form>
+          </div>
+
+        </div>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>

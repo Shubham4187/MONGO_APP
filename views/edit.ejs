@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Chat</title>
+  <link rel="stylesheet" href="/edit.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Edit Chat Message</h2>
+
+    
+    <div class="timestamps">
+      <p><strong>Created:</strong> <%= chat.created_at.toLocaleString() %></p>
+      <% if (chat.updated_at && chat.updated_at.getTime() !== chat.created_at.getTime()) { %>
+        <p><strong>Last Updated:</strong> <%= chat.updated_at.toLocaleString() %></p>
+      <% } %>
+    </div>
+
+    
+    <form action="/chats/<%= chat._id %>?_method=PUT" method="POST" class="edit-form">
+      
+      <label for="from">From:</label>
+      <input type="text" id="from" name="from" value="<%= chat.from %>" required>
+      
+      <label for="to">To:</label>
+      <input type="text" id="to" name="to" value="<%= chat.to %>" required>
+      
+      <label for="msg">Message:</label>
+      <textarea id="msg" name="msg" rows="4" maxlength="500"><%= chat.msg %></textarea>
+      
+      <button type="submit" class="update_btn">Update Chat</button>
+      <a href="/chats" class="cancel_btn">Cancel</a>
+    </form>
+  </div>
+</body>
+</html>
